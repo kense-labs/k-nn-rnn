@@ -2,7 +2,7 @@ namespace nn_rnn;
 
 import std;
 import math;
-import .internal.core;
+import .internal.nn_rnn_core;
 
 struct RnnState {
     ok:    bool   = false,
@@ -29,7 +29,7 @@ fn advance_state(x: const f64[:], h_prev: const f64[:], wx: const f64[:], wh: co
         var pre = b[i];
         for j in 0..x_dim { pre += wx[i * x_dim + j] * x[j]; }
         for j in 0..h_dim { pre += wh[i * h_dim + j] * h_prev[j]; }
-        out.h[i] = core::tanh_stable(pre);
+        out.h[i] = nn_rnn_core::tanh_stable(pre);
     }
     return out;
 }
