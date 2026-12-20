@@ -1,6 +1,6 @@
 # k-nn-rnn
 
-K1713 · 循环神经网络 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1713 · 循环神经网络 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 循环神经网络（Elman RNN）时间步隐藏状态更新器 h_t = tanh(W_x x + W_h h_{t-1} + b)，保证隐藏态严格有界于 (-1, 1)。
 
@@ -11,7 +11,7 @@ K1713 · 循环神经网络 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import nn_rnn;`：
 
 ```sh
-k add kense-labs/k-nn-rnn --version "^0.1.0"
+k add kense-labs/k-nn-rnn --version "^0.1.1"
 k lock
 k audit
 ```
