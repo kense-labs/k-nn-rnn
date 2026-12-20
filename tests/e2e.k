@@ -14,5 +14,10 @@ fn main() {
     let bad = nn_rnn::advance_state(x[..], hp[..], wx[..], wh[..], b[..], 0, 2);
     assert(!bad.ok && bad.rc == 1);
     assert(nn_rnn::rnn_diagnostic(bad.rc) == "invalid hidden or input dimension (1..4)");
+
+    let b2 = nn_rnn::advance_state(x[..], hp[..], wx[..], wh[..], b[..], 2, 3);
+    assert(!b2.ok && b2.rc == 2);
+    assert(nn_rnn::rnn_diagnostic(0) == "ok");
+    assert(nn_rnn::rnn_diagnostic(2) == "weight or state vector length mismatch");
     print("E2E OK");
 }
