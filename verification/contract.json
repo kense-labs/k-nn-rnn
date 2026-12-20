@@ -1,0 +1,8 @@
+{
+  "scope": "循环神经网络（Elman RNN）时间步隐藏状态更新器 h_t = tanh(W_x x + W_h h_{t-1} + b)，保证隐藏态严格有界于 (-1, 1)。",
+  "domain": "隐藏维度与输入长度匹配及权重幅度组合共 24 组状态。",
+  "mutant": [
+    "    if h_dim < 1 || h_dim > 4 || x_dim < 1 || x_dim > 4 {",
+    "    if h_dim < 1 || h_dim >= 4 || x_dim < 1 || x_dim > 4 {"
+  ]
+}

@@ -1,0 +1,35 @@
+namespace nn_rnn;
+
+import std;
+import math;
+import .internal.core;
+
+struct RnnState {
+    ok:    bool   = false,
+    rc:    i64    = 0,
+    h_dim: i64    = 0,
+    h:     f64[4] = [0.0; 4],
+}
+
+fn rnn_diagnostic(rc: i64) -> const u8[:] {
+    if rc == 0 { return "ok"; }
+    if rc == 1 { return "invalid hidden or input dimension (1..4)"; }
+    return "weight or state vector length mismatch";
+}
+
+fn advance_state(x: const f64[:], h_prev: const f64[:], wx: const f64[:], wh: const f64[:], b: const f64[:], h_dim: i64, x_dim: i64) -> RnnState {
+    if h_dim < 1 || h_dim > 4 || x_dim < 1 || x_dim > 4 {
+        return RnnState { ok: false, rc: 1, .. };
+    }
+    if x.len != x_dim || h_prev.len != h_dim || wx.len != h_dim * x_dim || wh.len != h_dim * h_dim || b.len != h_dim {
+        return RnnState { ok: false, rc: 2, .. };
+    }
+    var out = RnnState { ok: true, rc: 0, h_dim: h_dim, .. };
+    for i in 0..h_dim {
+        var pre = b[i];
+        for j in 0..x_dim { pre += wx[i * x_dim + j] * x[j]; }
+        for j in 0..h_dim { pre += wh[i * h_dim + j] * h_prev[j]; }
+        out.h[i] = core::tanh_stable(pre);
+    }
+    return out;
+}
